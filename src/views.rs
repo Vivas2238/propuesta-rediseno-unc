@@ -26,7 +26,7 @@ pub fn render_page_shell(page_title: &str, active_section: &str, body_html: &str
   <title>{page_title} — UNC | Universidad Nacional de las Ciencias Dr. Humberto Fernández-Morán</title>
   <link rel="icon" href="/assets/real/logo_unc.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/real/logo_unc.png">
-  <link rel="stylesheet" href="/assets/dvfu.css?v=4">
+  <link rel="stylesheet" href="/assets/dvfu.css?v=6">
   <script>
     (function() {{
       try {{ localStorage.removeItem('unc_dvfu_theme'); }} catch (e) {{}}
@@ -153,10 +153,6 @@ pub fn render_page_shell(page_title: &str, active_section: &str, body_html: &str
                   <strong>Dr. Humberto Fernández-Morán</strong>
                   <span>Biografía de nuestro héroe epónimo y libro PDF</span>
                 </a>
-                <a href="/campus-laboratorios" class="unc-drop-link">
-                  <strong>Campus y Laboratorios</strong>
-                  <span>Altos de Pipe, aulas interactivas y centros IVIC</span>
-                </a>
               </div>
             </li>
 
@@ -199,6 +195,18 @@ pub fn render_page_shell(page_title: &str, active_section: &str, body_html: &str
             <li class="unc-nav-item has-dropdown">
               <a href="/autenticacion-de-carnet" class="unc-nav-link" onclick="return handleMobileDropdown(event, this)">Estudiantes <span class="caret">▾</span></a>
               <div class="unc-nav-dropdown">
+                <a href="https://tepuy.unc.edu.ve" target="_blank" rel="noopener" class="unc-drop-link">
+                  <strong>Tepuy (Gestión Académica) ↗</strong>
+                  <span>Notas, inscripciones y expediente estudiantil</span>
+                </a>
+                <a href="https://savia.unc.edu.ve" target="_blank" rel="noopener" class="unc-drop-link">
+                  <strong>SAVIA (Aula Virtual) ↗</strong>
+                  <span>Sistema de Aprendizaje Virtual Interactivo Autónomo</span>
+                </a>
+                <a href="/assets/docs/reglamento-estudiantil-unc.pdf" target="_blank" rel="noopener" class="unc-drop-link">
+                  <strong>Reglamento Estudiantil (PDF) ↗</strong>
+                  <span>Normas, derechos y deberes del estudiante UNC</span>
+                </a>
                 <a href="/autenticacion-de-carnet" class="unc-drop-link">
                   <strong>Autenticación de Carnet</strong>
                   <span>Consulta del padrón estudiantil activo</span>
@@ -214,6 +222,16 @@ pub fn render_page_shell(page_title: &str, active_section: &str, body_html: &str
               <a href="/sugerencias" class="unc-nav-link {nav_contact}">Contacto</a>
             </li>
           </ul>
+
+          <div class="unc-platform-links" aria-label="Plataformas Académicas UNC">
+            <a href="https://tepuy.unc.edu.ve" target="_blank" rel="noopener" class="unc-platform-btn" title="Tepuy — Sistema Integral de Gestión Académica Universitaria">
+              <img src="/assets/real/logo_tepuy.svg" alt="Logo Tepuy">
+              <span>Tepuy</span>
+            </a>
+            <a href="https://savia.unc.edu.ve" target="_blank" rel="noopener" class="unc-platform-btn unc-platform-btn--savia" title="SAVIA — Sistema de Aprendizaje Virtual Interactivo Autónomo" aria-label="SAVIA — Sistema de Aprendizaje Virtual Interactivo Autónomo">
+              <img src="/assets/real/logo_savia.png" alt="SAVIA" class="unc-savia-wordmark">
+            </a>
+          </div>
         </div>
       </nav>
     </header>
@@ -233,7 +251,7 @@ pub fn render_page_shell(page_title: &str, active_section: &str, body_html: &str
 
           <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
             <a href="https://www.tiktok.com/@unicienciasvzla?_t=ZM-8u2xdkTqAMB" target="_blank" rel="noopener" class="itmoru-pill-tab" style="border-color:#FFFFFF; color:#FFFFFF !important;">TikTok</a>
-            <a href="https://www.instagram.com/unicienciasvzla?igsh=MWxua3RwNmtsYm9wcQ==" target="_blank" rel="noopener" class="itmoru-pill-tab" style="border-color:#FFFFFF; color:#FFFFFF !important;">Instagram</a>
+            <a href="https://www.instagram.com/unicienciasvzla/?hl=en" target="_blank" rel="noopener" class="itmoru-pill-tab" style="border-color:#FFFFFF; color:#FFFFFF !important;">Instagram</a>
             <a href="https://www.threads.net/@unicienciasvzla" target="_blank" rel="noopener" class="itmoru-pill-tab" style="border-color:#FFFFFF; color:#FFFFFF !important;">Threads</a>
             <a href="/sugerencias" class="itmoru-pill-tab" style="border-color:#0072AC; background:#0072AC; color:#FFFFFF !important;">Sugerencias</a>
           </div>
@@ -257,6 +275,7 @@ pub fn render_page_shell(page_title: &str, active_section: &str, body_html: &str
             <h4>OFICINA DE ADMISIÓN Y ESTUDIANTES</h4>
             <a href="/carreras-de-pregrado">→ 15 Carreras de Pregrado y Mallas PDF</a>
             <a href="/calendario-academico-2026-2027">→ Calendario Académico 2026 – 2027</a>
+            <a href="/assets/docs/reglamento-estudiantil-unc.pdf" target="_blank" rel="noopener">→ Reglamento Estudiantil UNC (PDF) ↗</a>
             <a href="/validacion-de-documentos">→ Validación y Rutas de Transporte</a>
             <a href="/autenticacion-de-carnet">→ Autenticación de Carnet Estudiantil</a>
           </div>
@@ -446,33 +465,6 @@ pub fn render_home_page() -> String {
         .collect::<Vec<_>>()
         .join("\n");
 
-    let featured_careers_bento: String = CAREER_PROGRAMS
-        .iter()
-        .take(8)
-        .map(|c| {
-            format!(
-                r#"<a href="/carreras/{slug}" class="itmoru-bento-card" style="height:295px;">
-  <img class="bento-bg" src="/assets/real/campus_unc.jpg" alt="" style="opacity:0.42;">
-  <div class="itmoru-bento-top" style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-    <span class="itmoru-bento-pill">{category} · {credits}</span>
-  </div>
-  <div class="itmoru-bento-bottom">
-    <h3 class="itmoru-bento-title" style="font-size:21px;">{name}</h3>
-    <p class="itmoru-bento-sub">{degree} · {duration} ({semesters})</p>
-  </div>
-</a>"#,
-                slug = c.slug,
-                category = c.category,
-                credits = c.credits,
-                name = c.name,
-                degree = c.degree_title,
-                duration = c.duration,
-                semesters = c.semesters
-            )
-        })
-        .collect::<Vec<_>>()
-        .join("\n");
-
     let body = format!(
         r##"
 <!-- 1. PRESTIGIOUS ACADEMIC HERO (Stanford / Harvard Editorial Architecture — Zero Retro Windows) -->
@@ -487,7 +479,7 @@ pub fn render_home_page() -> String {
           Ciencia para la Vida
         </h1>
         <p class="unc-hero-lead">
-          El hogar del conocimiento científico con visión de futuro.
+          El hogar del conocimiento científico de Venezuela
         </p>
         <div class="unc-hero-actions">
           <a href="/carreras-de-pregrado" class="unc-btn-primary">Explorar 15 Carreras de Pregrado →</a>
@@ -898,10 +890,6 @@ pub fn render_home_page() -> String {
         </div>
       </div>
     </div>
-
-    <div class="banners-grid">
-      {featured_careers_bento}
-    </div>
   </div>
 </section>
 
@@ -916,7 +904,7 @@ pub fn render_home_page() -> String {
         </p>
         <div style="display:flex; gap:14px; flex-wrap:wrap;">
           <a href="/carreras-de-pregrado" class="unc-btn-primary">Explorar Oferta Académica →</a>
-          <a href="https://www.instagram.com/p/DJeW6lPNLoF/" target="_blank" rel="noopener" class="unc-btn-secondary">Ver en Instagram (@unicienciasvzla) ↗</a>
+          <a href="https://www.instagram.com/unicienciasvzla/?hl=en" target="_blank" rel="noopener" class="unc-btn-secondary">Ver en Instagram (@unicienciasvzla) ↗</a>
         </div>
       </div>
 
@@ -936,8 +924,7 @@ pub fn render_home_page() -> String {
         top_2_hero_news = top_2_hero_news,
         top_4_news = top_4_news,
         next_4_news = next_4_news,
-        third_4_news = third_4_news,
-        featured_careers_bento = featured_careers_bento
+        third_4_news = third_4_news
     );
 
     render_page_shell("Inicio", "home", &body)
@@ -1596,9 +1583,10 @@ pub fn render_gazettes_page(only_extra: bool) -> String {
 <div class="container" style="padding-bottom:50px;">
   <div class="section-header-row" style="margin-top:0;">
     <h1>{title}</h1>
-    <div style="display:flex; gap:10px;">
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
       <a href="/gaceta-universitaria" class="button-outline-dvfu">Todas las Gacetas</a>
       <a href="/gaceta-extraordinaria" class="button-outline-dvfu">Solo Extraordinarias</a>
+      <a href="/assets/docs/reglamento-estudiantil-unc.pdf" target="_blank" rel="noopener" class="button-s">Reglamento Estudiantil (PDF) ↗</a>
     </div>
   </div>
   <hr class="blue-line">
