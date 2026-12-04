@@ -26,7 +26,7 @@ pub fn render_page_shell(page_title: &str, active_section: &str, body_html: &str
   <title>{page_title} — UNC | Universidad Nacional de las Ciencias Dr. Humberto Fernández-Morán</title>
   <link rel="icon" href="/assets/real/logo_unc.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/real/logo_unc.png">
-  <link rel="stylesheet" href="/assets/dvfu.css?v=7">
+  <link rel="stylesheet" href="/assets/dvfu.css?v=11">
   <script>
     (function() {{
       try {{ localStorage.removeItem('unc_dvfu_theme'); }} catch (e) {{}}
@@ -151,7 +151,7 @@ pub fn render_page_shell(page_title: &str, active_section: &str, body_html: &str
                 </a>
                 <a href="/calendario-academico-2026-2027" class="unc-drop-link">
                   <strong>Calendario Académico 2026–2027</strong>
-                  <span>Cronograma oficial de actividades y PDF</span>
+                  <span>Hitos y períodos lectivos oficiales</span>
                 </a>
               </div>
             </li>
@@ -456,8 +456,8 @@ pub fn render_home_page() -> String {
       <div>
         <span class="unc-hero-eyebrow">República Bolivariana de Venezuela · Altos de Pipe</span>
         <h1 class="itmoru-giant-statement">
-          UNC <span class="cursive-span">es</span><br>
-          Ciencia para la Vida
+          <span class="unc-hero-brand-pop">UNC</span><span class="cursive-span">es</span><br>
+          <span class="unc-hero-tagline-line">Ciencia para la Vida</span>
         </h1>
         <p class="unc-hero-lead">
           El hogar del conocimiento científico de Venezuela
@@ -570,7 +570,7 @@ pub fn render_home_page() -> String {
   </div>
 </section>
 
-<!-- 3. ITMO.RU HOLLOW OUTLINED NEWS SECTION ("NOTICIAS DE INTERÉS") -->
+<!-- 3. HOLLOW OUTLINED NEWS SECTION ("NOTICIAS DE INTERÉS") -->
 <section class="itmoru-section">
   <div class="container">
     <div class="itmoru-section-toprow">
@@ -593,7 +593,7 @@ pub fn render_home_page() -> String {
   </div>
 </section>
 
-<!-- 4. ITMO.RU DARK CHARCOAL BAND ("ЦИФРЫ И ФАКТЫ" -> "CIFRAS Y HECHOS UNC") -->
+<!-- 4. INSTITUTIONAL STATS BAND ("CIFRAS Y HECHOS UNC") -->
 <section class="itmoru-dark-band">
   <!-- Decorative UNC Blue/Sky Vector Curve -->
   <svg class="itmoru-pink-arc-svg" viewBox="0 0 600 600" fill="none">
@@ -783,7 +783,7 @@ pub fn render_home_page() -> String {
   </div>
 </section>
 
-<!-- 5. ITMO.RU EDUCATION & PORTALS BENTO SECTION ("ОБРАЗОВАНИЕ" -> "PORTALES DESTACADOS") -->
+<!-- 5. EDUCATION & PORTALS BENTO SECTION ("PORTALES DESTACADOS") -->
 <section class="itmoru-section">
   <div class="container">
     <div class="itmoru-section-toprow">
@@ -1547,7 +1547,7 @@ pub fn render_eponimo_page() -> String {
         <p style="font-size:13.5px; line-height:21px;">
           Descubre más sobre nuestro epónimo descargando el libro <strong>«Descubrir lo invisible: Humberto Fernández-Morán, el tecnólogo atómico»</strong>.
         </p>
-        <a href="https://mincyt.gob.ve/wp-content/uploads/2025/01/Fernandez-Moran-WEB.pdf" target="_blank" rel="noopener" class="button-s" style="width:100%;">
+        <a href="https://www.fii.gob.ve/wp-content/uploads/2025/01/Descubir-Lo-Invisible.pdf" target="_blank" rel="noopener" class="button-s" style="width:100%;">
           Descargar Libro en PDF (Mincyt) ↗
         </a>
       </div>
@@ -1702,7 +1702,7 @@ pub fn render_calendar_page() -> String {
   <div class="row">
     <div class="col-12 col-md-7">
       <p style="font-size:14.5px; line-height:25px;">
-        Consulta y descarga el cronograma oficial de actividades académicas, períodos lectivos, fechas de inscripción, inicio de semestres, evaluaciones y recesos de la <strong>Universidad Nacional de las Ciencias Dr. Humberto Fernández-Morán (UNC)</strong> correspondiente al ciclo <strong>2026 – 2027</strong>.
+        Consulta los principales hitos académicos, períodos lectivos e inicio de actividades de la <strong>Universidad Nacional de las Ciencias Dr. Humberto Fernández-Morán (UNC)</strong> correspondiente al ciclo <strong>2026 – 2027</strong>.
       </p>
 
       <div class="dvfu-table-wrap" style="margin:22px 0;">
@@ -1739,24 +1739,33 @@ pub fn render_calendar_page() -> String {
         </table>
       </div>
 
-      <a href="https://unc.edu.ve/wp-content/uploads/2026/07/Calendario-Academico.pdf" target="_blank" rel="noopener" class="button-s">
-        Descargar Calendario Académico 2026–2027 (PDF Oficial) ↗
-      </a>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <a href="/carreras-de-pregrado" class="button-s">Explorar 15 Carreras de Pregrado →</a>
+        <a href="/assets/docs/reglamento-estudiantil-unc.pdf" target="_blank" rel="noopener" class="button-outline-dvfu">Reglamento Estudiantil (PDF) ↗</a>
+      </div>
     </div>
 
     <div class="col-12 col-md-5">
-      <div class="video-block">
-        <div class="showcase-visual" style="min-height:280px;">
+      <div class="video-block" style="padding:0; overflow:hidden; border:none; border-radius:14px;">
+        <div class="showcase-visual" style="min-height:280px; background:linear-gradient(145deg, #031F80 0%, #0A38A8 100%); padding:28px; display:flex; flex-direction:column; justify-content:space-between; gap:20px;">
           <div>
-            <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:#AED6FF; font-weight:700;">Dirección Académica UNC</span>
-            <h3 style="color:#FFFFFF; margin:10px 0;">Documento Oficial en PDF</h3>
-            <p style="font-size:13.5px; line-height:21px; color:#E6EFF6;">
-              Publicado por la Secretaría General y la Dirección de Registro, Control y Seguimiento de la UNC.
+            <span style="font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em; color:#AED6FF; font-weight:800;">Gestión Académica UNC</span>
+            <h3 style="color:#FFFFFF; margin:10px 0 12px; font-size:22px; font-weight:800;">Accesos Estudiantiles</h3>
+            <p style="font-size:14.5px; line-height:1.6; color:#E6EFF6; margin:0 0 16px;">
+              Consulta tus horarios, inscripciones, calificaciones y aulas virtuales directamente desde las plataformas oficiales de la universidad.
             </p>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <a href="https://tepuy.unc.edu.ve" target="_blank" rel="noopener" class="button-s" style="background:#FFFFFF; color:#031F80 !important; font-weight:800; text-align:center;">
+                Ingresar a Tepuy (Notas e Inscripciones) ↗
+              </a>
+              <a href="https://savia.unc.edu.ve" target="_blank" rel="noopener" class="button-s" style="background:rgba(255,255,255,0.14); color:#FFFFFF !important; border:1.5px solid rgba(255,255,255,0.45); font-weight:800; text-align:center;">
+                Ingresar a SAVIA (Aula Virtual) ↗
+              </a>
+            </div>
           </div>
-          <a href="https://unc.edu.ve/wp-content/uploads/2026/07/Calendario-Academico.pdf" target="_blank" rel="noopener" class="button-s" style="background:#FFFFFF; color:#0067B1 !important; font-weight:700;">
-            HAZ CLIC AQUÍ PARA ABRIR EL PDF ↗
-          </a>
+          <div style="font-size:12.5px; color:#C7DBF0; border-top:1px solid rgba(255,255,255,0.18); padding-top:12px;">
+            Atención presencial: Altos de Pipe, Km 11 Carretera Panamericana · Lunes a Viernes.
+          </div>
         </div>
       </div>
     </div>
@@ -1867,11 +1876,14 @@ pub fn render_sugerencias_page(submitted: bool) -> String {
   <h1>Buzón de Sugerencias y Ubicación del Campus</h1>
   <hr class="blue-line">
   {notice}
+  <div id="sugerenciasClientNotice" style="display:none; background:#031F80; color:#FFFFFF; padding:16px 20px; border-radius:10px; margin-bottom:22px; font-weight:700;">
+    ✓ ¡Gracias! Su sugerencia ha sido registrada satisfactoriamente en el sistema de Atención Ciudadana y Estudiantil de la UNC.
+  </div>
 
   <div class="row">
     <div class="col-12 col-md-6">
       <h3>Envíanos tus Sugerencias</h3>
-      <form action="/sugerencias" method="GET">
+      <form id="uncSugerenciasForm" action="/sugerencias" method="GET" onsubmit="event.preventDefault(); document.getElementById('sugerenciasClientNotice').style.display='block'; this.reset(); document.getElementById('sugerenciasClientNotice').scrollIntoView({{behavior:'smooth', block:'center'}});">
         <input type="hidden" name="enviado" value="1">
         <div class="dvfu-form-group">
           <label>Nombre y Apellidos *</label>

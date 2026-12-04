@@ -21,6 +21,24 @@ pub const DVFU_STYLESHEET: &str = r#"
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/caveat-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Caveat';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/caveat-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ============================================================================
    UNC EDITORIAL DESIGN SYSTEM (Russian STEM Research University Typography)
    100% Authentic UNC Blue Palette (https://unc.edu.ve) — Zero Purple / Zero ITMO
@@ -794,13 +812,36 @@ a:hover {
   color: #FFFFFF;
 }
 
+.itmoru-giant-statement .unc-hero-brand-pop {
+  font-size: 1.32em;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  color: #031F80;
+  line-height: 0.92;
+  display: inline-block;
+}
+
 .itmoru-giant-statement .cursive-span {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-weight: 600;
-  font-style: italic;
-  letter-spacing: 0;
-  padding: 0 6px;
+  font-family: 'Caveat', cursive;
+  font-size: 1.28em;
+  font-weight: 700;
+  font-style: normal;
+  letter-spacing: 0.01em;
+  padding: 0 6px 0 0;
+  margin-left: -2px;
   color: var(--unc-blue);
+  display: inline-block;
+  transform: rotate(-3deg);
+  line-height: 0.9;
+}
+
+.itmoru-giant-statement .unc-hero-tagline-line {
+  display: inline-block;
+  font-size: 0.86em;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin-top: 2px;
 }
 
 .unc-hero-lead {
@@ -1275,6 +1316,9 @@ a:hover {
   margin-bottom: 12px;
   font-weight: 600;
   order: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .post-card .thumb-wrap {
@@ -1941,6 +1985,21 @@ table.dvfu-table td {
   border-radius: 14px;
 }
 
+@media (max-width: 1220px) and (min-width: 961px) {
+  .unc-nav-link {
+    padding: 15px 10px;
+    font-size: 14.5px;
+  }
+  .unc-platform-btn {
+    padding: 6px 10px;
+    font-size: 13.5px;
+    gap: 6px;
+  }
+  .unc-platform-btn--savia {
+    padding: 6px 11px;
+  }
+}
+
 @media (max-width: 960px) {
   .unc-video-spotlight-card {
     grid-template-columns: 1fr;
@@ -2081,6 +2140,21 @@ footer.itmoru-footer {
 
 .dvfu-table-wrap {
   -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 1220px) and (min-width: 961px) {
+  .unc-nav-link {
+    padding: 15px 10px;
+    font-size: 14.5px;
+  }
+  .unc-platform-btn {
+    padding: 6px 10px;
+    font-size: 13.5px;
+    gap: 6px;
+  }
+  .unc-platform-btn--savia {
+    padding: 6px 11px;
+  }
 }
 
 @media (max-width: 960px) {
